@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>PT. Cipta Katiga</title>
+<meta name="claude:search" content="Aplikasi katalog produk dan keranjang belanja untuk 22 brand perlengkapan keselamatan. Telusuri brand, cari dan filter produk, daftar atau masuk dengan username, kelola keranjang dan profil. Tampilan minimalis netral seperti katalog industri B2B.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7f8;--sf:#fff;--tx:#1b1f23;--mt:#667085;--bd:#e3e6ea;--ac:#1f3a5f;--on:#fff;--dg:#b42318;--ok:#067647;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101214;--sf:#181b1f;--tx:#e8eaed;--mt:#9aa3af;--bd:#2a2f36;--ac:#7fa6d6;--on:#0d1117;--dg:#f97066;--ok:#47cd89;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101214;--sf:#181b1f;--tx:#e8eaed;--mt:#9aa3af;--bd:#2a2f36;--ac:#7fa6d6;--on:#0d1117;--dg:#f97066;--ok:#47cd89;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--sf)}
+a{color:inherit;text-decoration:none}.mt{color:var(--mt)}h1{font-size:1.5rem;margin:.2em 0 .5em}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--sf);border-bottom:1px solid var(--bd);display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:10px 16px}
+.logo{font-weight:800;font-size:1.15rem;letter-spacing:.2px;color:var(--ac);white-space:nowrap}
+.btn,button{font:inherit;border:1px solid var(--bd);background:var(--sf);color:var(--tx);padding:7px 14px;border-radius:8px;cursor:pointer;display:inline-block}
+.pri{background:var(--ac);color:var(--on);border-color:var(--ac)}.btn:hover,button:hover{filter:brightness(.96)}button:disabled{opacity:.5;cursor:not-allowed}
+#sf{flex:1 1 260px;order:2}#sf input{width:100%}.r{display:flex;align-items:center;gap:10px;margin-left:auto;order:1}
+@media(min-width:900px){#sf{order:0}.r{order:0;margin-left:0}}
+.sep{width:1px;height:22px;background:var(--bd)}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px 12px;max-width:100%}
+.ic b{background:var(--ac);color:var(--on);border-radius:99px;font-size:.7rem;padding:1px 6px;margin-left:3px}
+.dd{position:relative}.dd summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px}.dd summary::-webkit-details-marker{display:none}
+.menu{position:absolute;right:0;top:120%;min-width:180px;background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:6px;display:flex;flex-direction:column;box-shadow:0 8px 24px #0002}
+.menu a,.menu button{border:0;text-align:left;padding:8px 10px;width:100%}
+.av{width:30px;height:30px;border-radius:50%;background:var(--bd);display:inline-grid;place-items:center;object-fit:cover;font-weight:600;flex:none}.un{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}a.card:hover{border-color:var(--ac)}
+.ph{aspect-ratio:4/3;background:var(--bg);border:1px dashed var(--bd);border-radius:8px;display:grid;place-items:center;color:var(--mt);font-size:.8rem;text-align:center;padding:6px;overflow:hidden}.ph img{width:100%;height:100%;object-fit:contain}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.pg{display:flex;gap:6px;justify-content:center;margin-top:18px;flex-wrap:wrap}.pg .on{background:var(--ac);color:var(--on)}
+form.f{display:grid;gap:10px;max-width:420px;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:18px;margin:10px 0}
+label{display:grid;gap:4px;font-size:.85rem;color:var(--mt)}.err{color:var(--dg);min-height:1.2em;font-size:.85rem}
+table{width:100%;border-collapse:collapse;background:var(--sf);border:1px solid var(--bd);border-radius:12px;overflow:hidden}td,th{padding:10px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:middle}
+.sc{overflow-x:auto}.two{display:grid;gap:24px;grid-template-columns:1fr}@media(min-width:760px){.two{grid-template-columns:1fr 1fr}}
+.tag{font-size:.75rem;padding:2px 8px;border:1px solid var(--bd);border-radius:99px;color:var(--mt)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ac);color:var(--on);padding:10px 16px;border-radius:10px;z-index:20;display:none}
+textarea{width:100%;min-height:110px;font-family:ui-monospace,monospace;font-size:.8rem}details.imp{margin-top:18px}
+</style></head><body><div id="app"></div><div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const NAMES=["SAFETY JOGGER","UVEX","3M","PAN TAIWAN","NOVAX","ANSELL LIMITED","BOLLE SAFETY","BULLARD","CASTONG","CATERPILLAR INC","CHEETAH SAFETY","DOMINATOR","HARVIK RUBBER INDUSTRIES","GEA MEDICAL","JINRUI","K3PRO","HONEYWELL","KONG","KRUSHERS®","LAKELAND INDUSTRIES","LALIZAS HELLAS","MSA SAFETY INCORPORATED"];
+const slug=n=>n.toLowerCase().replace(/®/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const BR=NAMES.map(n=>({name:n,slug:slug(n)})),brand=s=>BR.find(b=>b.slug===s);
+let users=store.get('users',[]),carts=store.get('carts',{}),P=store.get('products',[]),S=store.get('session',null),cur={path:'/',full:'/'};
+const save=()=>{store.set('users',users);store.set('carts',carts);store.set('products',P);store.set('session',S)};
+const me=()=>{if(S&&S.exp<=Date.now()){S=null;save()}return S&&users.find(u=>u.id===S.uid)||null};
+const rnd=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function kdf(pw,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new Uint8Array(salt.match(/../g).map(h=>parseInt(h,16))),iterations:210000,hash:'SHA-256'},k,256);return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const money=(a,c)=>a==null?'Harga tidak tersedia':new Intl.NumberFormat('id-ID',{style:'currency',currency:c||'IDR'}).format(a);
+const STOCK={in_stock:'Tersedia',out_of_stock:'Stok habis',on_request:'Atas permintaan',unknown:'Cek ketersediaan'};
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)}
+const avatar=u=>u.avatar?`<img class=av src="${esc(u.avatar)}" alt="">`:`<span class=av>${esc(u.username[0].toUpperCase())}</span>`;
+const pic=p=>`<div class=ph>${p.images&&p.images[0]&&/^data:image\//.test(p.images[0])?`<img src="${esc(p.images[0])}" alt="${esc(p.name)}">`:'Gambar belum tersedia'}</div>`;
+const nf=()=>`<h1>Halaman tidak ditemukan</h1><a class=btn href="#/">Kembali</a>`;
+const cartOf=u=>(carts[u.id]||[]).map(i=>({...i,p:P.find(p=>p.id===i.pid)})).filter(i=>i.p);
+
+function header(u,q){const n=u?cartOf(u).reduce((a,i)=>a+i.q,0):0;
+return `<header><a class=logo href="#/">PT. Cipta Katiga</a><nav style="display:flex;gap:8px"><a class=btn href="#/brands">Brand</a><a class=btn href="#/products">Produk</a></nav>
+<form id=sf role=search><input name=q type=search placeholder="Cari produk, brand, kategori…" aria-label="Cari" value="${esc(cur.path==='/products'?q.get('q')||'':'')}"></form>
+<div class=r><a class=ic href="#/cart" aria-label="Keranjang">🛒<b>${n}</b></a><i class=sep></i>${u?`<details class=dd><summary>${avatar(u)}<span class=un>${esc(u.username)}</span></summary><div class=menu><a href="#/profile">Profil Saya</a><a href="#/cart">Keranjang Saya</a><a href="#/profile">Pengaturan Akun</a><button data-act=logout>Keluar</button></div></details>`:`<a class=btn href="#/login">Masuk</a><a class="btn pri" href="#/register">Daftar</a>`}</div></header>`}
+
+const V={};
+V.brands=()=>`<h1>Brand</h1><p class=mt>${BR.length} brand terdaftar</p><div class=grid>${BR.map(b=>`<a class=card href="#/brands/${b.slug}"><div class=ph>Logo belum tersedia</div><b>${esc(b.name)}</b><span class=mt>${P.filter(p=>p.brand===b.slug&&p.status==='active').length} produk</span></a>`).join('')}</div>`;
+V.brand=(s,q)=>{const b=brand(s);return b?`<p><a class=mt href="#/brands">← Semua brand</a></p><h1>${esc(b.name)}</h1>`+listing(q,s):nf()};
+V.products=q=>`<h1>Produk</h1>`+listing(q);
+function listing(q,fixed){
+ const f={q:(q.get('q')||'').toLowerCase().trim(),brand:fixed||q.get('brand')||'',cat:q.get('cat')||'',sort:q.get('sort')||'name',page:Math.max(1,+q.get('page')||1)};
+ let L=P.filter(p=>p.status==='active'&&(!f.brand||p.brand===f.brand)&&(!f.cat||p.category===f.cat));
+ if(f.q){const t=f.q.split(/\s+/);L=L.filter(p=>{const h=[p.name,p.sku,p.description,p.category,brand(p.brand)?.name].join(' ').toLowerCase();return t.every(x=>h.includes(x))})}
+ const C={name:(a,b)=>a.name.localeCompare(b.name),'-name':(a,b)=>b.name.localeCompare(a.name),new:(a,b)=>b.created-a.created,price:(a,b)=>(a.price??1e18)-(b.price??1e18),'-price':(a,b)=>(b.price??-1)-(a.price??-1)};
+ L.sort(C[f.sort]||C.name);const pages=Math.max(1,Math.ceil(L.length/12));f.page=Math.min(f.page,pages);
+ const cats=[...new Set(P.map(p=>p.category).filter(Boolean))].sort(),opt=(v,l,s)=>`<option value="${esc(v)}"${v===s?' selected':''}>${esc(l)}</option>`;
+ const lk=n=>{const u=new URLSearchParams(q);u.set('page',n);return '#'+cur.path+'?'+u};
+ const bar=`<div class=bar>${fixed?'':`<select data-f=brand aria-label="Brand">${opt('','Semua brand',f.brand)}${BR.map(b=>opt(b.slug,b.name,f.brand)).join('')}</select>`}<select data-f=cat aria-label="Kategori">${opt('','Semua kategori',f.cat)}${cats.map(c=>opt(c,c,f.cat)).join('')}</select><select data-f=sort aria-label="Urutkan">${opt('name','Nama A–Z',f.sort)}${opt('-name','Nama Z–A',f.sort)}${opt('new','Terbaru',f.sort)}${opt('price','Harga termurah',f.sort)}${opt('-price','Harga termahal',f.sort)}</select></div>`;
+ const items=L.slice((f.page-1)*12,f.page*12);
+ const body=items.length?`<div class=grid>${items.map(p=>`<a class=card href="#/products/${p.id}">${pic(p)}<span class=mt>${esc(brand(p.brand)?.name)}</span><b>${esc(p.name)}</b><span class=mt>SKU ${esc(p.sku)}</span><span>${esc(money(p.price,p.currency))}</span></a>`).join('')}</div>`
+ :`<div class=card><b>${P.length?'Tidak ada produk yang cocok.':'Belum ada produk.'}</b><span class=mt>${P.length?'Ubah kata kunci atau filter.':'Data produk akan ditambahkan secara bertahap.'}</span></div>`;
+ const pg=pages>1?`<div class=pg>${Array.from({length:pages},(_,i)=>`<a class="btn${i+1===f.page?' on':''}" href="${lk(i+1)}">${i+1}</a>`).join('')}</div>`:'';
+ return `<p class=mt>${L.length} produk</p>${bar}${body}${pg}`+(fixed?'':`<details class=imp><summary class=mt>Impor produk (JSON)</summary><p class=mt>Array objek dengan field wajib <code>brand</code> (slug, mis. <code>uvex</code>), <code>sku</code>, <code>name</code>; opsional <code>description, category, price, currency, stock, specs, images (data URI), status</code>. Upsert berdasarkan brand + SKU.</p><form id=fimp><textarea name=j placeholder='[{"brand":"uvex","sku":"...","name":"..."}]'></textarea><div class=err></div><button class="pri">Impor</button></form></details>`)}
+V.product=id=>{const p=P.find(x=>x.id===id&&x.status==='active');if(!p)return nf();const b=brand(p.brand),sp=Object.entries(p.specs||{});
+ return `<p><a class=mt href="#/brands/${p.brand}">← ${esc(b?.name)}</a></p><div class=two><div>${pic(p)}</div><div><h1>${esc(p.name)}</h1><p class=mt>${esc(b?.name)} · SKU ${esc(p.sku)}${p.category?' · '+esc(p.category):''}</p><p><span class=tag>${STOCK[p.stock]||STOCK.unknown}</span></p><h2>${esc(money(p.price,p.currency))}</h2><p>${esc(p.description||'')}</p><button class=pri data-act=add data-id="${p.id}"${p.stock==='out_of_stock'?' disabled':''}>Tambah ke keranjang</button></div></div>`+(sp.length?`<h3>Spesifikasi teknis</h3><div class=sc><table>${sp.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table></div>`:'')};
+V.login=q=>`<h1>Masuk</h1><form class=f id=flogin data-next="${esc(q.get('next')||'')}"><label>Username<input name=username required autocomplete=username></label><label>Password<input name=password type=password required autocomplete=current-password></label><div class=err></div><button class=pri>Masuk</button><span class=mt>Belum punya akun? <a href="#/register"><u>Daftar</u></a></span></form>`;
+V.reg=()=>`<h1>Daftar</h1><form class=f id=freg><label>Username<input name=username required autocomplete=username></label><label>Email<input name=email type=email required autocomplete=email></label><label>Password<input name=password type=password required autocomplete=new-password></label><div class=err></div><button class=pri>Buat akun</button><span class=mt>Username 3–30 karakter. Password minimal 8 karakter, ada huruf dan angka.</span></form>`;
+V.cart=u=>{const L=cartOf(u),T={};L.forEach(i=>{if(i.p.price!=null)T[i.p.currency]=(T[i.p.currency]||0)+i.p.price*i.q});
+ if(!L.length)return `<h1>Keranjang</h1><div class=card><b>Keranjang kosong.</b><a href="#/products"><u>Telusuri produk</u></a></div>`;
+ return `<h1>Keranjang</h1><div class=sc><table><tr><th>Produk</th><th>Jumlah</th><th>Harga</th><th>Subtotal</th><th></th></tr>${L.map(i=>`<tr><td><a href="#/products/${i.p.id}"><b>${esc(i.p.name)}</b></a><br><span class=mt>${esc(brand(i.p.brand)?.name)} · ${esc(i.p.sku)}</span></td><td><button data-act=dec data-id="${i.pid}" aria-label="Kurangi">−</button> ${i.q} <button data-act=inc data-id="${i.pid}" aria-label="Tambah">+</button></td><td>${esc(money(i.p.price,i.p.currency))}</td><td>${i.p.price==null?'—':esc(money(i.p.price*i.q,i.p.currency))}</td><td><button data-act=rm data-id="${i.pid}">Hapus</button></td></tr>`).join('')}</table></div><p><b>Total:</b> ${Object.keys(T).length?Object.entries(T).map(([c,v])=>esc(money(v,c))).join(' + '):'—'}</p>${L.some(i=>i.p.price==null)?'<p class=mt>Sebagian item belum memiliki harga dan tidak dihitung.</p>':''}<p class=mt>Ini belum checkout: pembayaran dan pemesanan akan ditambahkan di tahap berikutnya.</p>`};
+V.profile=u=>`<h1>Profil Saya</h1><div class=two><div><form class=f id=fp><div style="display:flex;gap:12px;align-items:center">${avatar(u).replace('class=av','class=av style="width:64px;height:64px"')}<label>Foto profil (PNG/JPEG/WebP, maks 2 MB)<input name=avatar type=file accept="image/png,image/jpeg,image/webp"></label></div><label>Nama tampilan<input name=name maxlength=60 value="${esc(u.name)}"></label><label>Bio<textarea name=bio maxlength=500 style="min-height:70px;font-family:inherit">${esc(u.bio)}</textarea></label><div class=err></div><button class=pri>Simpan profil</button></form>
+<form class=f id=fw><b>Ganti password</b><label>Password saat ini<input name=cur type=password required autocomplete=current-password></label><label>Password baru<input name=nw type=password required autocomplete=new-password></label><div class=err></div><button>Ubah password</button></form></div>
+<form class=f id=fa><b>Akun</b><label>Username<input name=username required value="${esc(u.username)}"></label><label>Email<input name=email type=email required value="${esc(u.email)}"></label><label>Password saat ini (wajib untuk mengubah)<input name=cur type=password required autocomplete=current-password></label><div class=err></div><button class=pri>Simpan akun</button><span class=mt>Username dapat diubah sekali setiap 30 hari.</span></form></div>`;
+
+function render(){const h=location.hash.slice(1)||'/',[path,qs]=h.split('?'),q=new URLSearchParams(qs||''),seg=path.split('/').filter(Boolean);cur={path,full:h};const u=me();let b;
+ const need=()=>{if(!u){location.hash='#/login?next='+encodeURIComponent(h);return true}};
+ switch(seg[0]){case undefined:case'brands':b=seg[1]?V.brand(seg[1],q):V.brands();break;case'products':b=seg[1]?V.product(seg[1]):V.products(q);break;case'login':b=V.login(q);break;case'register':b=V.reg();break;case'cart':if(need())return;b=V.cart(u);break;case'profile':if(need())return;b=V.profile(u);break;default:b=nf()}
+ $('#app').innerHTML=header(u,q)+`<main>${b}</main>`}
+function addCart(pid,q){const u=me(),c=carts[u.id]=carts[u.id]||[],it=c.find(i=>i.pid===pid);if(it)it.q=Math.min(999,it.q+q);else c.push({pid,q:Math.min(999,q)});save();toast('Ditambahkan ke keranjang');render()}
+function add(pid){const p=P.find(x=>x.id===pid);if(!me()){store.set('intent',{pid,q:1});toast('Silakan masuk untuk menambahkan ke keranjang');location.hash='#/login?next='+encodeURIComponent(cur.full);return}
+ if(!p||p.status!=='active'||p.stock==='out_of_stock')return toast('Produk tidak tersedia');addCart(pid,1)}
+function setQ(pid,d){const u=me(),c=carts[u.id]||[],it=c.find(i=>i.pid===pid);if(!it)return;it.q=Math.min(999,it.q+d);if(it.q<1)carts[u.id]=c.filter(i=>i!==it);save();render()}
+function logout(){S=null;save();location.hash='#/';render()}
+function done(next){const it=store.get('intent',null);store.set('intent',null);if(it){const p=P.find(x=>x.id===it.pid);if(p&&p.status==='active'&&p.stock!=='out_of_stock')addCart(it.pid,it.q)}
+ location.hash=/^\/(?!\/)[\w\/?=&.%-]*$/.test(next)?'#'+next:'#/';render()}
+const pwOk=p=>p.length>=8&&/[A-Za-z]/.test(p)&&/\d/.test(p),unOk=s=>/^[a-zA-Z0-9][a-zA-Z0-9_.-]{2,29}$/.test(s),emOk=s=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
+const taken=(k,v,id)=>users.some(x=>x.id!==id&&x[k].toLowerCase()===v.toLowerCase());
+async function toAvatar(f){const b=await createImageBitmap(f),c=document.createElement('canvas');c.width=c.height=128;const s=Math.min(b.width,b.height);c.getContext('2d').drawImage(b,(b.width-s)/2,(b.height-s)/2,s,s,0,0,128,128);return c.toDataURL('image/webp',.85)}
+const FORMS={
+ async freg(fd,f,err){const un=fd.get('username').trim(),em=fd.get('email').trim(),pw=fd.get('password');
+  if(!unOk(un))return err('Username 3–30 karakter: huruf, angka, titik, garis bawah, atau strip.');if(!emOk(em))return err('Format email tidak valid.');if(!pwOk(pw))return err('Password minimal 8 karakter dan mengandung huruf serta angka.');
+  if(taken('username',un))return err('Username sudah digunakan.');if(taken('email',em))return err('Email sudah terdaftar.');
+  const salt=rnd(),u={id:crypto.randomUUID(),username:un,email:em,salt,hash:await kdf(pw,salt),name:'',bio:'',avatar:'',unameAt:0,created:Date.now()};users.push(u);S={uid:u.id,exp:Date.now()+6048e5};save();done('')},
+ async flogin(fd,f,err){const a=store.get('att',{n:0,t:0}),fresh=Date.now()-a.t<6e4;if(a.n>=5&&fresh)return err('Terlalu banyak percobaan. Coba lagi sebentar lagi.');
+  const u=users.find(x=>x.username.toLowerCase()===fd.get('username').trim().toLowerCase());
+  if(!u||await kdf(fd.get('password'),u.salt)!==u.hash){store.set('att',{n:(fresh?a.n:0)+1,t:Date.now()});return err('Username atau password salah.')}
+  store.set('att',{n:0,t:0});S={uid:u.id,exp:Date.now()+6048e5};save();done(f.dataset.next)},
+ async fp(fd,f,err){const u=me(),a=fd.get('avatar');if(a&&a.size){if(!/^image\/(png|jpeg|webp)$/.test(a.type)||a.size>2e6)return err('Foto harus PNG, JPEG, atau WebP dan maksimal 2 MB.');try{u.avatar=await toAvatar(a)}catch{return err('Gambar tidak dapat diproses.')}}
+  u.name=fd.get('name').trim().slice(0,60);u.bio=fd.get('bio').trim().slice(0,500);save();toast('Profil disimpan');render()},
+ async fa(fd,f,err){const u=me(),un=fd.get('username').trim(),em=fd.get('email').trim();if(await kdf(fd.get('cur'),u.salt)!==u.hash)return err('Password saat ini salah.');
+  if(!unOk(un))return err('Format username tidak valid.');if(!emOk(em))return err('Format email tidak valid.');
+  if(un.toLowerCase()!==u.username.toLowerCase()){if(Date.now()-u.unameAt<2592e6)return err('Username hanya dapat diubah sekali setiap 30 hari.');if(taken('username',un,u.id))return err('Username sudah digunakan.');u.unameAt=Date.now()}
+  if(taken('email',em,u.id))return err('Email sudah terdaftar.');u.username=un;u.email=em;save();toast('Akun diperbarui');render()},
+ async fw(fd,f,err){const u=me();if(await kdf(fd.get('cur'),u.salt)!==u.hash)return err('Password saat ini salah.');if(!pwOk(fd.get('nw')))return err('Password baru minimal 8 karakter dengan huruf dan angka.');
+  u.salt=rnd();u.hash=await kdf(fd.get('nw'),u.salt);save();toast('Password diubah');f.reset()},
+ async fimp(fd,f,err){let a;try{a=JSON.parse(fd.get('j'))}catch{return err('JSON tidak valid.')}if(!Array.isArray(a))return err('Harus berupa array.');
+  const bad=a.findIndex(x=>!x||!brand(x.brand)||!String(x.sku||'').trim()||!String(x.name||'').trim());if(bad>=0)return err(`Item #${bad+1}: brand (slug valid), sku, dan name wajib diisi.`);
+  a.forEach(x=>{const k=P.find(p=>p.brand===x.brand&&p.sku===String(x.sku)),n=Date.now(),r={brand:x.brand,sku:String(x.sku).trim(),name:String(x.name).trim(),description:x.description||'',category:x.category||'',price:typeof x.price==='number'&&x.price>=0?x.price:null,currency:x.currency||'IDR',stock:STOCK[x.stock]?x.stock:'unknown',specs:x.specs&&typeof x.specs==='object'?x.specs:{},images:(x.images||[]).filter(i=>/^data:image\//.test(i)),status:['draft','active','archived'].includes(x.status)?x.status:'active',updated:n};
+   if(k)Object.assign(k,r);else P.push({id:crypto.randomUUID(),created:n,...r})});save();toast(`${a.length} produk diproses`);render()}};
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;if(f.id==='sf'){location.hash='#/products?q='+encodeURIComponent(new FormData(f).get('q'));return}
+ const h=FORMS[f.id];if(h){const el=f.querySelector('.err');const err=m=>{el.textContent=m};err('');await h(new FormData(f),f,err)}});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const id=t.dataset.id,a=t.dataset.act;if(a==='add')add(id);else if(a==='inc')setQ(id,1);else if(a==='dec')setQ(id,-1);else if(a==='rm')setQ(id,-999);else if(a==='logout')logout()});
+document.addEventListener('change',e=>{const k=e.target.dataset.f;if(!k)return;const u=new URLSearchParams(location.hash.split('?')[1]||'');e.target.value?u.set(k,e.target.value):u.delete(k);u.delete('page');location.hash='#'+cur.path+'?'+u});
+addEventListener('hashchange',render);render();
+</script></body></html>
